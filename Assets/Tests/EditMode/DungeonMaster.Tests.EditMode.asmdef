@@ -1,0 +1,23 @@
+{
+    "name": "DungeonMaster.Tests.EditMode",
+    "rootNamespace": "DungeonMaster.Tests",
+    "references": [
+        "DungeonMaster.Core",
+        "DungeonMaster.Save"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

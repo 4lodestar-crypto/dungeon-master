@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "index": 0,
+    "name": "Hall of Champions",
+    "width": 7,
+    "height": 8,
+    "difficulty": 0,
+    "author": "hand-crafted",
+    "version": "1.0",
+    "description": "Tutorial/intro floor — party creation area with two simple puzzle chambers leading to the exit stairs."
+  },
+
+  "tiles": [
+    {"x": 0, "y": 0, "type": "wall"},
+    {"x": 1, "y": 0, "type": "wall"},
+    {"x": 2, "y": 0, "type": "wall"},
+    {"x": 3, "y": 0, "type": "wall"},
+    {"x": 4, "y": 0, "type": "wall"},
+    {"x": 5, "y": 0, "type": "wall"},
+    {"x": 6, "y": 0, "type": "wall"},
+
+    {"x": 0, "y": 1, "type": "wall"},
+    {"x": 1, "y": 1, "type": "floor", "tags": ["spawn"]},
+    {"x": 2, "y": 1, "type": "floor", "variant": 1},
+    {"x": 3, "y": 1, "type": "floor"},
+    {"x": 4, "y": 1, "type": "floor"},
+    {"x": 5, "y": 1, "type": "floor"},
+    {"x": 6, "y": 1, "type": "wall"},
+
+    {"x": 0, "y": 2, "type": "wall"},
+    {"x": 1, "y": 2, "type": "floor"},
+    {"x": 2, "y": 2, "type": "floor"},
+    {"x": 3, "y": 2, "type": "floor"},
+    {"x": 4, "y": 2, "type": "floor"},
+    {"x": 5, "y": 2, "type": "floor"},
+    {"x": 6, "y": 2, "type": "wall"},
+
+    {"x": 0, "y": 3, "type": "wall"},
+    {"x": 1, "y": 3, "type": "floor"},
+    {"x": 2, "y": 3, "type": "pressure_plate", "tags": ["trigger_d1"]},
+    {"x": 3, "y": 3, "type": "floor"},
+    {"x": 4, "y": 3, "type": "floor"},
+    {"x": 5, "y": 3, "type": "floor"},
+    {"x": 6, "y": 3, "type": "wall"},
+
+    {"x": 0, "y": 4, "type": "wall"},
+    {"x": 1, "y": 4, "type": "wall"},
+    {"x": 2, "y": 4, "type": "door", "doorState": "closed", "tags": ["triggered", "d1"]},
+    {"x": 3, "y": 4, "type": "floor"},
+    {"x": 4, "y": 4, "type": "wall"},
+    {"x": 5, "y": 4, "type": "wall"},
+    {"x": 6, "y": 4, "type": "wall"},
+
+    {"x": 0, "y": 5, "type": "wall"},
+    {"x": 1, "y": 5, "type": "floor"},
+    {"x": 2, "y": 5, "type": "floor"},
+    {"x": 3, "y": 5, "type": "floor"},
+    {"x": 4, "y": 5, "type": "door", "doorState": "locked", "keyId": "gold_key", "tags": ["d2"]},
+    {"x": 5, "y": 5, "type": "floor"},
+    {"x": 6, "y": 5, "type": "wall"},
+
+    {"x": 0, "y": 6, "type": "wall"},
+    {"x": 1, "y": 6, "type": "floor"},
+    {"x": 2, "y": 6, "type": "floor"},
+    {"x": 3, "y": 6, "type": "floor"},
+    {"x": 4, "y": 6, "type": "floor"},
+    {"x": 5, "y": 6, "type": "floor"},
+    {"x": 6, "y": 6, "type": "wall"},
+
+    {"x": 0, "y": 7, "type": "wall"},
+    {"x": 1, "y": 7, "type": "floor", "tags": ["loot_room"]},
+    {"x": 2, "y": 7, "type": "floor"},
+    {"x": 3, "y": 7, "type": "floor"},
+    {"x": 4, "y": 7, "type": "teleporter", "teleportTarget": {"map": 0, "x": 2, "y": 1}, "tags": ["shortcut"]},
+    {"x": 5, "y": 7, "type": "floor", "tags": ["exit"]},
+    {"x": 6, "y": 7, "type": "wall"}
+  ],
+
+  "items": [
+    {
+      "id": "item_torch",
+      "x": 3, "y": 1,
+      "entries": ["Torch (Charges=15)"],
+      "description": "A torch that casts light for 15 stamina ticks."
+    },
+    {
+      "id": "item_gold_key",
+      "x": 1, "y": 7,
+      "entries": ["Gold Key"],
+      "description": "A small golden key. It looks like it fits a nearby lock."
+    },
+    {
+      "id": "item_bread",
+      "x": 5, "y": 6,
+      "entries": ["Bread"],
+      "description": "Stale but edible bread. Restores a little stamina."
+    }
+  ],
+
+  "monsters": [
+    {
+      "id": "mon_rat",
+      "x": 5, "y": 1,
+      "type": "rat",
+      "count": 1,
+      "behaviour": "guard",
+      "sightRange": 4,
+      "aggroRange": 2,
+      "loot": ["Cheese"],
+      "respawn": false
+    }
+  ],
+
+  "triggers": [
+    {
+      "id": "trig_p1_opens_d1",
+      "activatorType": "pressure_plate",
+      "activatorTile": { "x": 2, "y": 3 },
+      "responseType": "door_open",
+      "responseTiles": [{ "x": 2, "y": 4 }],
+      "triggerOnce": false,
+      "delay": 0.5,
+      "staysOpen": true
+    },
+    {
+      "id": "trig_p1_open_sound",
+      "activatorType": "pressure_plate",
+      "activatorTile": { "x": 2, "y": 3 },
+      "responseType": "message",
+      "responseTiles": [],
+      "triggerOnce": false,
+      "delay": 0.0,
+      "message": "A grinding sound echoes from the south wall\u2026"
+    }
+  ],
+
+  "inscriptions": [
+    {
+      "id": "ins_hall",
+      "x": 3, "y": 0,
+      "text": "Hall Of Champions",
+      "facing": "south"
+    },
+    {
+      "id": "ins_hint",
+      "x": 0, "y": 3,
+      "text": "Step lightly \u2014 some floors remember your weight.",
+      "facing": "east"
+    },
+    {
+      "id": "ins_lore",
+      "x": 6, "y": 6,
+      "text": "Beyond this gate lies the path to the deep places.",
+      "facing": "west"
+    }
+  ],
+
+  "playerStart": {
+    "x": 1,
+    "y": 1,
+    "direction": "south"
+  },
+
+  "exit": {
+    "type": "stairs",
+    "x": 5,
+    "y": 7,
+    "targetMap": 1,
+    "targetX": 1,
+    "targetY": 1
+  },
+
+  "procedural": {
+    "generator": null,
+    "notes": [
+      "Floor 0 is hand-crafted. The procedural block is present only as a template for V1+ generator authors.",
+      "The layout uses a two-room + corridor design with one pressure-plate puzzle (P1\u2192D1) and one key-locked door (D2).",
+      "Walkable tile count: 34",
+      "Teleporter at (4,7) returns to (2,1) as a design convenience for playtest iteration."
+    ]
+  }
+}
