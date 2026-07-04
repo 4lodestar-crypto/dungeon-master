@@ -1,0 +1,88 @@
+# =============================================================================
+# Dungeon Master — CI Pipeline (game-ci)
+# =============================================================================
+# Unity 6 LTS (6000.4.10f1) CI pipeline using game-ci actions.
+# Builds on every push/PR to main and develop. Runs EditMode tests.
+#
+# LICENSE TYPE: Personal (free)
+# REQUIRED GITHUB SECRETS:
+#   UNITY_EMAIL     — Unity account email
+#   UNITY_PASSWORD  — Unity account password
+#   UNITY_LICENSE   — Personal: base64-encoded .ulf license file
+#
+# To get UNITY_LICENSE for Unity Personal:
+#   1. Run the 'Get Unity License' workflow once (from .github/workflows/get-license.yml)
+#   2. Download the .alf artifact, upload to https://license.unity3d.com/manual
+#   3. Base64-encode the resulting .ulf and add as UNITY_LICENSE secret
+# =============================================================================
+
+name: Dungeon Master CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    name: Build & Test (Unity 6000.4.10f1)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          fetch-depth: 0
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-DungeonMaster-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-DungeonMaster-
+            Library-
+
+      - name: Build Unity project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: .
+          unityVersion: 6000.4.10f1
+          targetPlatform: StandaloneWindows64
+          allowDirtyBuild: true
+
+      - name: Run EditMode tests
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: .
+          unityVersion: 6000.4.10f1
+          testMode: editmode
+          artifactsPath: test-results
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          checkName: EditMode Test Results
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 30
+
+      - name: Upload build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DungeonMaster-Win64
+          path: build/StandaloneWindows64/
+          retention-days: 7

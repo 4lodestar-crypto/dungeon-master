@@ -1,0 +1,32 @@
+# =============================================================================
+# Get Unity 6 Personal License (.ulf) for CI
+# =============================================================================
+# RUN THIS ONCE to generate an .alf activation file.
+# Download the artifact, upload to https://license.unity3d.com/manual,
+# then add the resulting .ulf (base64-encoded) as UNITY_LICENSE secret.
+# =============================================================================
+
+name: Get Unity License
+
+on:
+  workflow_dispatch:  # manual trigger only
+
+jobs:
+  request-activation-file:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Request manual activation file
+        uses: game-ci/unity-request-activation-file@v4
+        with:
+          unityVersion: 6000.4.10f1
+
+      - name: Upload activation file artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unity_v6000.4.10f1.alf
+          path: Unity_v6000.4.10f1.alf
+          retention-days: 7
