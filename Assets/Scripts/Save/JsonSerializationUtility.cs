@@ -1,59 +1,25 @@
 using System;
 using System.IO;
 using System.Text;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using UnityEngine;
 
 namespace DungeonMaster.Save
 {
     /// <summary>
     /// Handles JSON serialization/deserialization for save data.
-    /// Defaults to System.Text.Json for full dictionary/collection support
-    /// with pretty-printing for human readability during development.
-    /// Falls back to Unity's JsonUtility for compatibility.
+    /// Uses Unity's JsonUtility for broad compatibility (no external packages needed).
     /// </summary>
     public static class JsonSerializationUtility
     {
         /// <summary>
-        /// Whether to use JsonUtility (Unity's built-in) instead of System.Text.Json.
-        /// System.Text.Json handles dictionaries; JsonUtility does not.
-        /// </summary>
-        public static bool UseJsonUtility { get; set; } = false;
-
-        /// <summary>
-        /// Whether to pretty-print JSON (human-readable, for development).
-        /// </summary>
-        public static bool PrettyPrint { get; set; } = true;
-
-        /// <summary>
-        /// System.Text.Json serializer options configured for save data.
-        /// </summary>
-        private static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
-        {
-            WriteIndented = true,
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-            PropertyNameCaseInsensitive = true,
-            IncludeFields = true,
-            ReadCommentHandling = JsonCommentHandling.Skip,
-            AllowTrailingCommas = true,
-            Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) }
-        };
-
-        /// <summary>
         /// Serialize an object to a JSON string.
         /// </summary>
-        public static string Serialize<T>(T obj)
+        public static string Serialize<T>(T obj, bool prettyPrint = true)
         {
-            if (UseJsonUtility)
-            {
-                return JsonUtility.ToJson(obj, PrettyPrint);
-            }
-
             if (obj == null)
                 throw new ArgumentNullException(nameof(obj));
 
-            return JsonSerializer.Serialize(obj, JsonOptions);
+            return JsonUtility.ToJson(obj, prettyPrint);
         }
 
         /// <summary>
@@ -64,12 +30,7 @@ namespace DungeonMaster.Save
             if (string.IsNullOrEmpty(json))
                 throw new ArgumentException("JSON string cannot be null or empty", nameof(json));
 
-            if (UseJsonUtility)
-            {
-                return JsonUtility.FromJson<T>(json);
-            }
-
-            return JsonSerializer.Deserialize<T>(json, JsonOptions);
+            return JsonUtility.FromJson<T>(json);
         }
 
         /// <summary>

@@ -120,12 +120,15 @@ namespace DungeonMaster.Core
             switch (action)
             {
                 case ActionType.MoveForward:
+                    if (!IsMovePossible(champ, champ.Facing)) return false;
                     if (!champ.ConsumeStamina(StaminaCostMove)) return false;
-                    return TryMoveChampion(champ, champ.Facing);
+                    return ApplyMove(champ, champ.Facing);
 
                 case ActionType.MoveBackward:
+                    var backDir = champ.Facing.RotateLeft().RotateLeft();
+                    if (!IsMovePossible(champ, backDir)) return false;
                     if (!champ.ConsumeStamina(StaminaCostMove)) return false;
-                    return TryMoveChampion(champ, champ.Facing.RotateLeft().RotateLeft());
+                    return ApplyMove(champ, backDir);
 
                 case ActionType.TurnLeft:
                     if (!champ.ConsumeStamina(StaminaCostTurn)) return false;
@@ -160,11 +163,15 @@ namespace DungeonMaster.Core
 
         // ── Internals ───────────────────────────────────────────────
 
-        private bool TryMoveChampion(Champion champ, Direction moveDir)
+        private bool IsMovePossible(Champion champ, Direction moveDir)
         {
             var result = Grid.TryMove(champ.Position, moveDir);
-            if (result == null) return false;
+            return result != null;
+        }
 
+        private bool ApplyMove(Champion champ, Direction moveDir)
+        {
+            var result = Grid.TryMove(champ.Position, moveDir);
             champ.SetPosition(result.Value);
             return true;
         }

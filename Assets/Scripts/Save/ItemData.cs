@@ -17,11 +17,11 @@ namespace DungeonMaster.Save
         public int stackSize;
         public bool isIdentified;
         public string description;
-        public Dictionary<string, int> properties; // e.g., {"Damage": 5, "Weight": 2}
+        public System.Collections.Generic.List<PropertyEntry> properties;
 
         public ItemData()
         {
-            properties = new Dictionary<string, int>();
+            properties = new System.Collections.Generic.List<PropertyEntry>();
         }
 
         public ItemData(string id, string name, string type, string sub, int qty = 1)
@@ -34,7 +34,7 @@ namespace DungeonMaster.Save
             stackSize = 99;
             isIdentified = true;
             description = string.Empty;
-            properties = new Dictionary<string, int>();
+            properties = new System.Collections.Generic.List<PropertyEntry>();
         }
     }
 

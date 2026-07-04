@@ -34,7 +34,7 @@ namespace DungeonMaster.Save
         public int totalSecretsFound;
         public string currentQuestId;
         public List<string> completedQuestIds;
-        public Dictionary<string, int> questProgress;
+        public List<StringIntEntry> questProgress;
         public List<string> unlockedAchievements;
 
         // ---- Party Information ----
@@ -50,7 +50,7 @@ namespace DungeonMaster.Save
             dungeonFloors = new List<DungeonFloorStateData>();
             spellProgress = new SpellProgressData();
             completedQuestIds = new List<string>();
-            questProgress = new Dictionary<string, int>();
+            questProgress = new List<StringIntEntry>();
             unlockedAchievements = new List<string>();
             championNames = new List<string>();
             currentFloorNumber = 1;
